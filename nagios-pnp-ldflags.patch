@@ -1,0 +1,13 @@
+npcd is linked without the distribution LDFLAGS.
+
+--- pnp4nagios-0.6.27-5/src/Makefile.in
++++ pnp4nagios-0.6.27-5/src/Makefile.in
+@@ -82,7 +82,7 @@
+ #
+ ###############################
+ npcd: npcd.c $(NPCDOBJS) $(NPCDHEAD)
+-	$(CC) $(CFLAGS) -o $@ npcd.c $(NPCDOBJS) -lpthread
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ npcd.c $(NPCDOBJS) -lpthread
+ 
+ ###############################
+ #

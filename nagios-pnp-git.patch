@@ -1,0 +1,61 @@
+Upstream master since v0.6.27-5 (8c97c7d83c72): PHP 8.4 E_STRICT, popup graph width,
+http user check, no rpm database query in configure.
+https://github.com/pnp4nagios/pnp4nagios/compare/v0.6.27-5...8c97c7d83c72
+
+diff --git a/configure.ac b/configure.ac
+index a0f88993..ba01856b 100755
+--- a/configure.ac
++++ b/configure.ac
+@@ -132,10 +132,6 @@ AC_SUBST(PERL_LIB_PATH)
+ #
+ # Checking for Perl Modules
+ #
+-foo=`$PERL -V`
+-AC_MSG_RESULT($foo)
+-bar=`rpm -qa`
+-AC_MSG_RESULT($bar)
+ 
+ AC_MSG_CHECKING(for Perl Module Time::HiRes)
+ $PERL -MTime::HiRes -e exit >/dev/null 2>&1
+@@ -675,9 +671,9 @@ AC_ARG_WITH(http_group,[  --with-http_group=<grp> sets group name for http serve
+ HTTP_USER=${http_user}
+ HTTP_GROUP=${http_group}
+ 
+-if test x${HTTP_USER} = xno ; then
++if test x${HTTP_USER} = xno -o x${HTTP_USER} = x ; then
+     AC_MSG_ERROR(http_user not defined)
+-elif test x${HTTP_GROUP} = xno ; then
++elif test x${HTTP_GROUP} = xno -o x${HTTP_GROUP} = x ; then
+     AC_MSG_ERROR(http_group not defined)
+ fi
+ 
+diff --git a/lib/kohana/system/core/Kohana.php b/lib/kohana/system/core/Kohana.php
+index 3dd13e05..c1266a47 100644
+--- a/lib/kohana/system/core/Kohana.php
++++ b/lib/kohana/system/core/Kohana.php
+@@ -129,7 +129,12 @@ public static function setup()
+         }
+ 
+         // Disable notices and "strict" errors
+-        $ER = error_reporting(~E_NOTICE & ~E_STRICT);
++        if(PHP_VERSION_ID >= 70400) {
++            $ER = error_reporting(~E_NOTICE);
++        }
++        else {
++            $ER = error_reporting(~E_NOTICE & ~E_STRICT);
++        }
+ 
+         // Set the user agent
+         self::$user_agent = ( ! empty($_SERVER['HTTP_USER_AGENT']) ? trim($_SERVER['HTTP_USER_AGENT']) : '');
+diff --git a/share/pnp/application/controllers/popup.php b/share/pnp/application/controllers/popup.php
+index 7da82021..8e19e2f4 100644
+--- a/share/pnp/application/controllers/popup.php
++++ b/share/pnp/application/controllers/popup.php
+@@ -14,6 +14,7 @@
+  */
+ class Popup_Controller extends System_Controller
+ {
++    public $imgwidth = 0;
+     public function __construct()
+     {
+         parent::__construct();

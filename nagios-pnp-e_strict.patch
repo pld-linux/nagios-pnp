@@ -1,0 +1,108 @@
+PHP 8.4 deprecates E_STRICT. Kohana turns every reported message into an error
+page, so deprecations (also dynamic properties) must not be reported.
+E_STRICT part:
+https://github.com/pnp4nagios/pnp4nagios/pull/89
+
+diff --git a/lib/kohana/system/core/Kohana.php b/lib/kohana/system/core/Kohana.php
+index c1266a47..fc649482 100644
+--- a/lib/kohana/system/core/Kohana.php
++++ b/lib/kohana/system/core/Kohana.php
+@@ -133,7 +133,7 @@ public static function setup()
+             $ER = error_reporting(~E_NOTICE);
+         }
+         else {
+-            $ER = error_reporting(~E_NOTICE & ~E_STRICT);
++            $ER = error_reporting(~E_NOTICE);
+         }
+ 
+         // Set the user agent
+diff --git a/lib/kohana/system/i18n/de_DE/errors.php b/lib/kohana/system/i18n/de_DE/errors.php
+index c28f2ebb..8daed2b7 100644
+--- a/lib/kohana/system/i18n/de_DE/errors.php
++++ b/lib/kohana/system/i18n/de_DE/errors.php
+@@ -19,6 +19,5 @@
+     E_PARSE              => array( 1, 'Syntax-Fehler',        ''),
+     E_WARNING            => array( 1, 'Warnung',              ''),
+     E_USER_WARNING       => array( 1, 'Warnung',              ''),
+-    E_STRICT             => array( 2, 'Strict Mode Error',    ''),
+     E_NOTICE             => array( 2, 'Laufzeitfehler',       ''),
+ );
+diff --git a/lib/kohana/system/i18n/en_US/errors.php b/lib/kohana/system/i18n/en_US/errors.php
+index e50dcbd6..2008988d 100644
+--- a/lib/kohana/system/i18n/en_US/errors.php
++++ b/lib/kohana/system/i18n/en_US/errors.php
+@@ -14,6 +14,5 @@
+     E_PARSE              => array( 1, 'Syntax Error',      ''),
+     E_WARNING            => array( 1, 'Warning Message',   ''),
+     E_USER_WARNING       => array( 1, 'Warning Message',   ''),
+-    E_STRICT             => array( 2, 'Strict Mode Error', ''),
+     E_NOTICE             => array( 2, 'Runtime Message',   ''),
+ );
+diff --git a/lib/kohana/system/i18n/es_ES/errors.php b/lib/kohana/system/i18n/es_ES/errors.php
+index f726c552..d73f2538 100644
+--- a/lib/kohana/system/i18n/es_ES/errors.php
++++ b/lib/kohana/system/i18n/es_ES/errors.php
+@@ -17,6 +17,5 @@
+     E_PARSE              => array( 1, 'Error de Syntaxis', ''),
+     E_WARNING            => array( 1, 'Advertencia', ''),
+     E_USER_WARNING       => array( 1, 'Advertencia', ''),
+-    E_STRICT             => array( 2, 'Strict Mode Error', ''),
+     E_NOTICE             => array( 2, 'Runtime Message', ''),
+ );
+diff --git a/lib/kohana/system/i18n/fr_FR/errors.php b/lib/kohana/system/i18n/fr_FR/errors.php
+index ac18e05a..9eb786cb 100644
+--- a/lib/kohana/system/i18n/fr_FR/errors.php
++++ b/lib/kohana/system/i18n/fr_FR/errors.php
+@@ -21,6 +21,5 @@
+     E_PARSE              => array( 1, 'Syntax Error',      ''),
+     E_WARNING            => array( 1, 'Warning Message',   ''),
+     E_USER_WARNING       => array( 1, 'Warning Message',   ''),
+-    E_STRICT             => array( 2, 'Strict Mode Error', ''),
+     E_NOTICE             => array( 2, 'Runtime Message',   ''),
+ );
+diff --git a/lib/kohana/system/i18n/it_IT/errors.php b/lib/kohana/system/i18n/it_IT/errors.php
+index c19a2e1b..5db0e289 100644
+--- a/lib/kohana/system/i18n/it_IT/errors.php
++++ b/lib/kohana/system/i18n/it_IT/errors.php
+@@ -21,6 +21,5 @@
+     E_PARSE              => array( 1, 'Errore di Sintassi',   ''),
+     E_WARNING            => array( 1, 'Avviso',               ''),
+     E_USER_WARNING       => array( 1, 'Avviso',               ''),
+-    E_STRICT             => array( 2, 'Strict Mode Error',    ''),
+     E_NOTICE             => array( 2, 'Runtime Message',      ''),
+ );
+diff --git a/lib/kohana/system/i18n/nl_NL/errors.php b/lib/kohana/system/i18n/nl_NL/errors.php
+index b80cf567..c9f37d3d 100644
+--- a/lib/kohana/system/i18n/nl_NL/errors.php
++++ b/lib/kohana/system/i18n/nl_NL/errors.php
+@@ -21,6 +21,5 @@
+     E_PARSE              => array( 1, 'Syntax Error',         ''),
+     E_WARNING            => array( 1, 'Warning Message',      ''),
+     E_USER_WARNING       => array( 1, 'Warning Message',      ''),
+-    E_STRICT             => array( 2, 'Strict Mode Error',    ''),
+     E_NOTICE             => array( 2, 'Runtime Message',      ''),
+ );
+diff --git a/lib/kohana/system/i18n/ru_RU/errors.php b/lib/kohana/system/i18n/ru_RU/errors.php
+index 0f5a4d4e..fb06d5e4 100644
+--- a/lib/kohana/system/i18n/ru_RU/errors.php
++++ b/lib/kohana/system/i18n/ru_RU/errors.php
+@@ -20,6 +20,5 @@
+     E_PARSE              => array( 1, 'Синтаксическая ошибка',  ''),
+     E_WARNING            => array( 1, 'Предупреждение',         ''),
+     E_USER_WARNING       => array( 1, 'Предупреждение',         ''),
+-    E_STRICT             => array( 2, 'Стилистическая ошибка',  ''),
+     E_NOTICE             => array( 2, 'Уведомление',            ''),
+ );
+diff --git a/share/pnp/index.php.in b/share/pnp/index.php.in
+index df6d1fd8..4dabd98d 100644
+--- a/share/pnp/index.php.in
++++ b/share/pnp/index.php.in
+@@ -92,7 +92,7 @@ version_compare(PHP_VERSION, '5.1', '<') and exit('Kohana requires PHP 5.1 or ne
+  * Set the error reporting level. Unless you have a special need, E_ALL is a
+  * good level for error reporting.
+  */
+-error_reporting(E_ALL & ~E_STRICT);
++error_reporting(E_ALL & ~E_DEPRECATED);
+ 
+ /**
+  * Turning off display_errors will effectively disable Kohana error display

@@ -1,0 +1,13 @@
+PLD location of the Livestatus socket.
+
+--- pnp4nagios-0.6.27-5/sample-config/config_samples/config.php.in
++++ pnp4nagios-0.6.27-5/sample-config/config_samples/config.php.in
+@@ -122,7 +122,7 @@
+ # Livestatus socket path
+ #
+ #$conf['livestatus_socket'] = "tcp:localhost:6557";
+-$conf['livestatus_socket'] = "unix:/usr/local/nagios/var/rw/live";
++$conf['livestatus_socket'] = "unix:/var/lib/nagios/rw/live";
+ 
+ #
+ # Which user is allowed to see all services or all hosts?

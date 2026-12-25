@@ -1,0 +1,12 @@
+[Unit]
+Description=Nagios Performance Data C Daemon
+Documentation=man:npcd(8)
+After=network.target local-fs.target
+
+[Service]
+User=nagios
+Group=nagios
+ExecStart=/usr/sbin/npcd -f /etc/pnp/npcd.cfg
+
+[Install]
+WantedBy=multi-user.target

@@ -4,7 +4,7 @@
 #
 # chkconfig:	345 98 02
 #
-# description:	agios Performancedata C Daemon
+# description:	Nagios Performancedata C Daemon
 #
 # processname:	npcd
 #
